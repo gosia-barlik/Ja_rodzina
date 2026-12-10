@@ -27,10 +27,14 @@ Następnie otwórz adres `http://localhost:8000` albo adres podany przez `serve`
 - `index.html` — teksty, dane kontaktowe, sekcje oraz linki;
 - `styles.css` — kolory, typografia, odstępy i układ responsywny;
 - `script.js` — menu mobilne, animacje pojawiania się sekcji i rok w stopce;
-- `assets/` — fotografie używane na stronie.
+- `assets/` — fotografie i lokalne pliki fontu używane na stronie.
 
 Najważniejsze kolory znajdują się na początku `styles.css` jako zmienne w sekcji `:root`.
 
 ## Zdjęcia
 
 Zdjęcia pochodzą z serwisu Pexels i zostały zoptymalizowane do formatu WebP. Autorzy: SHVETS production oraz Pavel Danilyuk. Zasady wykorzystania: https://www.pexels.com/license/
+
+## Font
+
+Nagłówki używają lokalnie serwowanego fontu DM Serif Display, dostępnego na licencji SIL Open Font License 1.1. Treść licencji znajduje się w `assets/DM-Serif-Display-OFL.txt`.

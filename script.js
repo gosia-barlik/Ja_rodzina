@@ -19,20 +19,6 @@ nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () =
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
-const seasonalBranches = [...document.querySelectorAll('.seasonal-branch[data-season="jesien"], .seasonal-branch[data-season="zima"]')];
-if (seasonalBranches.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const hero = document.querySelector('.hero');
-  let activeBranch = 0;
-
-  window.setInterval(() => {
-    seasonalBranches[activeBranch].classList.remove('is-active');
-    activeBranch = (activeBranch + 1) % seasonalBranches.length;
-    const nextBranch = seasonalBranches[activeBranch];
-    nextBranch.classList.add('is-active');
-    hero.dataset.season = nextBranch.dataset.season;
-  }, 10000);
-}
-
 const items = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const observer = new IntersectionObserver((entries) => {

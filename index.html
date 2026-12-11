@@ -35,15 +35,7 @@
     </header>
 
     <main id="main">
-      <section class="hero" data-season="jesien" aria-labelledby="hero-title">
-        <div class="seasonal-branches" aria-hidden="true">
-          <img class="seasonal-branch is-active" data-season="jesien" src="assets/galazka_jesien_1.png" alt="" />
-          <img class="seasonal-branch" data-season="jesien" src="assets/galazka_jesien_2.png" alt="" />
-          <img class="seasonal-branch" data-season="zima" src="assets/galazka_zima.png" alt="" />
-          <img class="seasonal-branch" data-season="wiosna" src="assets/galazka_wiosna_1.png" alt="" />
-          <img class="seasonal-branch" data-season="wiosna" src="assets/galazka_wiosna_2.png" alt="" />
-          <img class="seasonal-branch" data-season="lato" src="assets/galazka_lato.png" alt="" />
-        </div>
+      <section class="hero" aria-labelledby="hero-title">
         <div class="shell hero-inner">
           <div class="hero-copy reveal">
             <p class="eyebrow"><span></span> Towarzyszę w zmianie</p>
@@ -62,6 +54,11 @@
               <li><span aria-hidden="true">✓</span> Konsultacje online</li>
             </ul>
           </div>
+          <div class="hero-photo reveal reveal-delay">
+            <div class="section-photo-frame">
+              <img src="assets/season-autumn.jpg" alt="Jesienne drzewa z złotymi liśćmi" />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -75,15 +72,21 @@
       </section>
 
       <section class="services-section" id="oferta" aria-labelledby="services-title">
-        <img class="services-branch" src="assets/galazka_zima.png" alt="" aria-hidden="true" />
         <div class="services section shell">
-          <div class="section-heading reveal">
-            <p class="eyebrow"><span></span> Trzy formy wsparcia</p>
-            <h2 id="services-title">Z czym możesz do mnie przyjść?</h2>
-            <p>
-              Nie musisz mieć gotowej odpowiedzi ani dokładnie nazwanej trudności. Wspólnie przyjrzymy się temu, co dzieje
-              się teraz.
-            </p>
+          <div class="services-layout">
+            <div class="section-photo reveal">
+              <div class="section-photo-frame">
+                <img src="assets/season-winter.jpg" alt="Zimowy las z ośnieżonymi drzewami" />
+              </div>
+            </div>
+            <div class="section-heading reveal reveal-delay">
+              <p class="eyebrow"><span></span> Trzy formy wsparcia</p>
+              <h2 id="services-title">Z czym możesz do mnie przyjść?</h2>
+              <p>
+                Nie musisz mieć gotowej odpowiedzi ani dokładnie nazwanej trudności. Wspólnie przyjrzymy się temu, co dzieje
+                się teraz.
+              </p>
+            </div>
           </div>
 
           <div class="service-grid">
@@ -162,7 +165,6 @@
       <section class="about-section" id="o-mnie" aria-labelledby="about-title">
         <div class="about section shell">
         <div class="hero-visual reveal reveal-delay">
-          <img class="about-branch" src="assets/galazka_wiosna_1.png" alt="" aria-hidden="true" />
           <div class="hero-image-frame">
             <img
               src="assets/therapist.webp"
@@ -232,13 +234,19 @@
         </details>
 
         <section class="about-publications reveal" aria-labelledby="publications-title">
-          <img class="about-publications-branch" src="assets/galazka_wiosna_1.png" alt="" aria-hidden="true" />
-          <p class="eyebrow"><span></span> Doświadczenie badawcze</p>
-          <h3 id="publications-title">Ciekawość jako sposób pracy</h3>
-          <p>
-            Lata pracy w badaniach jakościowych ukształtowały mój sposób spotkania drugiego człowieka: dokładne
-            słuchanie, zadawanie pytań i pozostawanie otwartym na znaczenia, których nie da się przewidzieć z góry.
-          </p>
+          <div class="section-photo">
+            <div class="section-photo-frame">
+              <img src="assets/season-spring.jpg" alt="Wiosenne kwiaty w zielonym ogrodzie" />
+            </div>
+          </div>
+          <div class="about-publications-copy">
+            <p class="eyebrow"><span></span> Doświadczenie badawcze</p>
+            <h3 id="publications-title">Ciekawość jako sposób pracy</h3>
+            <p>
+              Lata pracy w badaniach jakościowych ukształtowały mój sposób spotkania drugiego człowieka: dokładne
+              słuchanie, zadawanie pytań i pozostawanie otwartym na znaczenia, których nie da się przewidzieć z góry.
+            </p>
+          </div>
         </section>
         </div>
       </section>
@@ -263,12 +271,18 @@
       </section>
 
       <section class="faq-section" aria-labelledby="faq-title">
-        <img class="faq-branch" src="assets/galazka_lato.png" alt="" aria-hidden="true" />
         <div class="faq section shell">
-          <div class="faq-intro reveal">
-            <p class="eyebrow"><span></span> Warto wiedzieć</p>
-            <h2 id="faq-title">Najczęstsze pytania</h2>
-            <p>Jeśli nie znajdujesz tu odpowiedzi, napisz. Odpowiem na wszystkie pytania przed pierwszym spotkaniem.</p>
+          <div class="faq-layout">
+            <div class="faq-intro reveal">
+              <p class="eyebrow"><span></span> Warto wiedzieć</p>
+              <h2 id="faq-title">Najczęstsze pytania</h2>
+              <p>Jeśli nie znajdujesz tu odpowiedzi, napisz. Odpowiem na wszystkie pytania przed pierwszym spotkaniem.</p>
+            </div>
+            <div class="section-photo reveal reveal-delay">
+              <div class="section-photo-frame">
+                <img src="assets/season-summer.jpg" alt="Różowe kwiaty latem" />
+              </div>
+            </div>
           </div>
           <div class="faq-list reveal reveal-delay">
             <details>
@@ -294,7 +308,6 @@
       </section>
 
       <section class="contact section" id="kontakt" aria-labelledby="contact-title">
-        <img class="contact-branch" src="assets/galazka_wiosna_2.png" alt="" aria-hidden="true" />
         <div class="shell contact-card reveal">
           <div class="contact-copy">
             <p class="eyebrow light"><span></span> Kontakt</p>

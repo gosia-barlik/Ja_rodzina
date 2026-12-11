@@ -33,7 +33,7 @@ Najważniejsze kolory znajdują się na początku `styles.css` jako zmienne w se
 
 ## Zdjęcia
 
-Zdjęcia pochodzą z serwisu Pexels i zostały zoptymalizowane do formatu WebP. Autorzy: SHVETS production oraz Pavel Danilyuk. Zasady wykorzystania: https://www.pexels.com/license/
+Zdjęcia pochodzą z serwisu Pexels. Zdjęcie terapeutki: SHVETS production oraz Pavel Danilyuk. Zdjęcia sezonowe: Christina99999 (jesień i zima), Felix Mittermeier (wiosna) oraz Andre Cogez (lato). Zasady wykorzystania: https://www.pexels.com/license/
 
 ## Font
 

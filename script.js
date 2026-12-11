@@ -19,7 +19,7 @@ nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () =
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
-const seasonalBranches = [...document.querySelectorAll('.seasonal-branch')];
+const seasonalBranches = [...document.querySelectorAll('.seasonal-branch[data-season="jesien"], .seasonal-branch[data-season="zima"]')];
 if (seasonalBranches.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const hero = document.querySelector('.hero');
   let activeBranch = 0;

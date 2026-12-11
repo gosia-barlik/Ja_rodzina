@@ -16,7 +16,7 @@
   --season-summer: #f3efd5;
   --section-services: #f5ebdd;
   --section-about: #e7f2f7;
-  --section-faq: #e5f5ea;
+  --section-faq: var(--season-summer);
   --line: rgba(24, 48, 51, 0.16);
   --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -536,7 +536,23 @@ h2 {
   font-size: 17px;
 }
 .services-section {
-  background: var(--section-services);
+  position: relative;
+  overflow: hidden;
+  background: #e7f2f7;
+}
+.services-branch {
+  position: absolute;
+  z-index: 0;
+  top: 38px;
+  right: 10%;
+  width: clamp(210px, 23vw, 290px);
+  height: auto;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.services {
+  position: relative;
+  z-index: 1;
 }
 .service-grid {
   display: grid;
@@ -550,13 +566,13 @@ h2 {
   overflow: hidden;
 }
 .service-main {
-  background: var(--cream);
+  background: var(--paper);
 }
 .service-accent {
-  background: var(--cream);
+  background: var(--paper);
 }
 .service-family {
-  background: var(--cream);
+  background: var(--paper);
 }
 .service-number {
   position: absolute;
@@ -659,13 +675,24 @@ h2 {
 }
 
 .about-section {
-  background: var(--section-about);
+  background: #e5f5ea;
 }
 .about {
   display: grid;
   grid-template-columns: 0.87fr 1.13fr;
   gap: 88px 100px;
   align-items: start;
+}
+.about-branch {
+  position: absolute;
+  z-index: 0;
+  top: 40px;
+  left: -170px;
+  width: clamp(210px, 22vw, 280px);
+  height: auto;
+  opacity: 0.75;
+  pointer-events: none;
+  transform: scaleX(-1);
 }
 .about-badge {
   position: absolute;
@@ -757,7 +784,22 @@ h2 {
   font-size: 15px;
 }
 .about-publications {
+  position: relative;
   padding: 0;
+}
+.about-publications-branch {
+  position: absolute;
+  z-index: 0;
+  top: -125px;
+  right: -150px;
+  width: clamp(210px, 22vw, 280px);
+  height: auto;
+  opacity: 0.75;
+  pointer-events: none;
+}
+.about-publications > :not(.about-publications-branch) {
+  position: relative;
+  z-index: 1;
 }
 .about-publications h3 {
   margin-bottom: 28px;
@@ -842,7 +884,23 @@ h2 {
   color: var(--ink-soft);
 }
 .faq-section {
+  position: relative;
+  overflow: hidden;
   background: var(--section-faq);
+}
+.faq-branch {
+  position: absolute;
+  z-index: 0;
+  top: 35px;
+  right: -10px;
+  width: clamp(220px, 24vw, 310px);
+  height: auto;
+  opacity: 0.75;
+  pointer-events: none;
+}
+.faq {
+  position: relative;
+  z-index: 1;
 }
 .faq-list {
   border-top: 1px solid var(--line);
@@ -889,10 +947,25 @@ h2 {
 }
 
 .contact {
+  position: relative;
+  overflow: hidden;
   padding-top: 80px;
   background: var(--forest);
 }
+.contact-branch {
+  position: absolute;
+  z-index: 0;
+  top: 60px;
+  left: -90px;
+  width: clamp(220px, 24vw, 310px);
+  height: auto;
+  opacity: 0.75;
+  pointer-events: none;
+  transform: scaleX(-1);
+}
 .contact-card {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 80px;

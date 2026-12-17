@@ -20,7 +20,7 @@
   --section-space: 132px;
   --section-divider: rgba(24, 48, 51, 0.1);
   --section-divider-width: min(1180px, calc(100% - 48px));
-  --photo-curve: 46% 46% 18px 18px;
+  --photo-curve: 50% 50% 18px 18px / 46% 46% 18px 18px;
   --line: rgba(24, 48, 51, 0.16);
   --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -312,7 +312,7 @@ a {
 .hero-photo {
   position: relative;
   z-index: 1;
-  min-height: 520px;
+  min-height: 468px;
 }
 .hero-photo .section-photo-frame img {
   object-position: center 20%;
@@ -575,7 +575,9 @@ h2 {
   margin-bottom: 0;
 }
 .services-layout .section-photo {
+  width: min(100%, 371px);
   min-height: 430px;
+  justify-self: start;
 }
 .section-heading .eyebrow {
   grid-column: 1 / -1;
@@ -620,9 +622,12 @@ h2 {
 }
 .service-card {
   position: relative;
-  min-height: 530px;
-  padding: 52px;
+  display: flex;
+  flex-direction: column;
+  min-height: 450px;
+  padding: 28px;
   overflow: hidden;
+  border: 1px solid var(--line);
 }
 .service-main {
   background: var(--paper);
@@ -633,27 +638,18 @@ h2 {
 .service-family {
   background: var(--paper);
 }
-.service-number {
-  position: absolute;
-  right: 28px;
-  top: 16px;
-  color: rgba(22, 55, 58, 0.08);
-  font-family: var(--serif);
-  font-size: 108px;
-  line-height: 1;
-}
 .service-icon {
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
-  margin-bottom: 48px;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
   background: #fff;
   border-radius: 50% 50% 50% 16px;
 }
 .service-icon img {
-  width: 48px;
-  height: 48px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
 }
 .card-kicker {
@@ -666,15 +662,15 @@ h2 {
 }
 .service-card h3 {
   max-width: 440px;
-  margin: 0 0 22px;
+  margin: 0 0 16px;
   font-family: var(--serif);
-  font-size: 33px;
+  font-size: 30px;
   font-weight: 400;
   line-height: 1.18;
 }
 .service-card > p:not(.card-kicker) {
   max-width: 500px;
-  margin: 0 0 24px;
+  margin: 0 0 18px;
   color: var(--ink-soft);
 }
 .service-card ul {
@@ -695,10 +691,14 @@ h2 {
   display: inline-flex;
   gap: 18px;
   align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 16px;
   font-size: 14px;
   font-weight: 800;
   text-decoration: none;
-  border-bottom: 1px solid currentColor;
+  border-top: 1px solid var(--line);
 }
 
 .about-section {
@@ -742,12 +742,12 @@ h2 {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
-  gap: 88px 100px;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: 88px 0;
   align-items: start;
 }
 .about-copy {
-  grid-column: 1;
+  grid-column: 2;
   grid-row: 1;
 }
 .about-psychotherapy {
@@ -755,16 +755,16 @@ h2 {
   margin-top: -48px;
 }
 .about > .hero-visual {
-  grid-column: 2;
+  grid-column: 1;
   grid-row: 1;
-}
-.about > .hero-visual .hero-image-frame {
-  inset: 0 0 32px 42px;
+  min-height: 530px;
+  margin-top: 0;
 }
 .about-badge {
   position: absolute;
   z-index: 2;
-  right: -35px;
+  left: 0;
+  right: auto;
   bottom: 0;
   display: flex;
   align-items: center;
@@ -820,6 +820,15 @@ h2 {
 .education-content .eyebrow {
   margin-bottom: 16px;
 }
+.education-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px;
+  align-items: start;
+}
+.education-training .education-subheading {
+  margin: 0 0 24px;
+}
 .education-list {
   display: grid;
   grid-template-columns: 1fr;
@@ -864,7 +873,7 @@ h2 {
 .education-topics {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 8px;
+  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -872,7 +881,7 @@ h2 {
 .education-topics li {
   display: grid;
   gap: 4px;
-  padding: 16px 22px;
+  padding: 8px 14px;
   color: var(--ink-soft);
   background: var(--paper);
   font-size: 14px;
@@ -905,10 +914,6 @@ h2 {
   text-underline-offset: 3px;
 }
 
-.education-content .education-list {
-  padding-bottom: 24px;
-}
-
 .approach {
   position: relative;
   background: var(--paper);
@@ -916,16 +921,21 @@ h2 {
 .approach-grid {
   display: grid;
   grid-template-columns: 0.72fr 1.28fr;
+  grid-template-areas: "image content";
   gap: 70px;
   align-items: center;
 }
 .approach-grid > .section-photo {
-  min-height: 540px;
+  grid-area: image;
+  width: min(100%, 371px);
+  min-height: 498px;
+  justify-self: start;
 }
 .approach-grid .section-photo-frame img {
   object-position: center 20%;
 }
 .approach-content {
+  grid-area: content;
   display: grid;
   gap: 24px;
 }
@@ -952,12 +962,19 @@ h2 {
 }
 .faq-layout {
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
+  grid-template-columns: 0.7fr 1.3fr;
+  grid-template-areas: "image intro";
   gap: 80px;
   align-items: center;
 }
+.faq-intro {
+  grid-area: intro;
+}
 .faq-layout .section-photo {
-  min-height: 430px;
+  grid-area: image;
+  width: 80%;
+  min-height: 344px;
+  justify-self: center;
 }
 .faq-intro h2 {
   margin-bottom: 24px;
@@ -1039,11 +1056,16 @@ h2 {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 80px;
   padding: 75px 82px;
   color: white;
   background: transparent;
+}
+.contact-information {
+  display: grid;
+  gap: 30px;
+  align-content: center;
 }
 .contact-copy h2 {
   max-width: 620px;
@@ -1053,6 +1075,15 @@ h2 {
   max-width: 570px;
   color: rgba(255, 255, 255, 0.68);
 }
+.contact-photo {
+  width: min(100%, 371px);
+  min-height: 498px;
+  justify-self: end;
+  transform: scale(0.9);
+}
+.contact-photo::before {
+  border-color: rgba(255, 255, 255, 0.42);
+}
 .contact-links {
   display: flex;
   flex-direction: column;
@@ -1060,7 +1091,7 @@ h2 {
 }
 .contact-links > a {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 4px 15px;
   align-items: center;
   padding: 18px 0;
@@ -1079,6 +1110,7 @@ h2 {
   font-family: var(--serif);
   font-size: 21px;
   font-weight: 400;
+  overflow-wrap: anywhere;
 }
 .contact-links > a > span:last-child {
   grid-column: 2;
@@ -1208,7 +1240,7 @@ h2 {
     gap: 60px;
   }
   .hero-photo {
-    min-height: 620px;
+    min-height: 558px;
   }
   .hero-copy {
     max-width: 720px;
@@ -1228,29 +1260,42 @@ h2 {
     grid-template-columns: 1fr;
     gap: 45px;
   }
-  .services-layout .section-photo,
-  .faq-layout .section-photo {
+  .faq-layout {
+    grid-template-areas:
+      "intro"
+      "image";
+  }
+  .services-layout .section-photo {
+    width: 31%;
     min-height: 520px;
+  }
+  .faq-layout .section-photo {
+    min-height: 416px;
   }
   .service-grid {
     grid-template-columns: 1fr;
   }
   .about {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     gap: 55px;
+  }
+  .education-columns {
+    grid-template-columns: 1fr;
+    gap: 48px;
   }
   .about-psychotherapy {
     margin-top: -20px;
   }
   .approach-grid {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "content"
+      "image";
     gap: 45px;
   }
   .approach-grid > .section-photo {
-    min-height: 480px;
-  }
-  .about-badge {
-    right: -15px;
+    width: 32%;
+    min-height: 498px;
   }
   .faq {
     grid-template-columns: 1fr;
@@ -1281,7 +1326,7 @@ h2 {
     gap: 42px;
   }
   .hero-photo {
-    min-height: 470px;
+    min-height: 423px;
   }
   .hero-photo::before,
   .section-photo::before,
@@ -1309,9 +1354,13 @@ h2 {
   .hero-visual {
     min-height: 500px;
   }
-  .services-layout .section-photo,
-  .faq-layout .section-photo {
+  .services-layout .section-photo {
+    width: calc(100% - 18px);
+    max-width: none;
     min-height: 390px;
+  }
+  .faq-layout .section-photo {
+    min-height: 312px;
   }
   .hero-image-frame {
     inset: 0 18px 30px 0;
@@ -1333,13 +1382,10 @@ h2 {
   }
   .service-card {
     min-height: auto;
-    padding: 38px 28px;
-  }
-  .service-number {
-    font-size: 80px;
+    padding: 24px;
   }
   .service-icon {
-    margin-bottom: 35px;
+    margin-bottom: 14px;
   }
   .about {
     grid-template-columns: 1fr;
@@ -1347,10 +1393,15 @@ h2 {
   }
   .approach-grid {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "content"
+      "image";
     gap: 36px;
   }
   .approach-grid > .section-photo {
-    min-height: 640px;
+    width: calc(100% - 18px);
+    max-width: none;
+    min-height: 470px;
   }
   .about-psychotherapy {
     margin-top: -12px;
@@ -1360,15 +1411,12 @@ h2 {
     grid-column: 1;
     grid-row: auto;
   }
-  .about > .hero-visual .hero-image-frame {
-    inset: 0 18px 30px 0;
+  .about > .hero-visual {
+    min-height: 500px;
   }
   .about-image {
     margin-right: 20px;
     padding: 0 0 25px 25px;
-  }
-  .about-badge {
-    right: 0;
   }
   .about .hero-orbit {
     right: 0;
@@ -1377,8 +1425,17 @@ h2 {
     grid-template-columns: 1fr;
     padding: 45px 25px;
   }
+  .contact-photo {
+    width: 100%;
+    max-width: none;
+    min-height: 470px;
+    justify-self: stretch;
+  }
+  .contact-links > a {
+    column-gap: 8px;
+  }
   .contact-links strong {
-    font-size: 18px;
+    font-size: 16px;
   }
   .footer-grid {
     grid-template-columns: 1fr auto;
